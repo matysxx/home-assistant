@@ -11,6 +11,8 @@ backups/
 *.sqlite
 *.db
 *.log
+container-*.service
+pod-*.service
 configuration.yaml
 automations.yaml
 scripts.yaml

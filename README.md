@@ -46,6 +46,8 @@ This repository provides a generic, anonymized Home Assistant stack template.
   HTTPS stays enabled inside Home Assistant
 - rootless Podman and `systemd --user` are the target runtime and autostart
   model
+- generated host-local unit files such as `container-*.service` are operational
+  artifacts and are intentionally not tracked in Git
 
 ## Delivery Flow
 
