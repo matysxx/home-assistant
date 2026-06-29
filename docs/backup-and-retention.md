@@ -34,7 +34,7 @@ Each directory contains:
 ## Defaults
 
 - retention: `BACKUP_RETENTION_DAYS=30`
-- schedule: `BACKUP_ON_CALENDAR=*-*-* 03:30:00`
+- schedule: `BACKUP_SCHEDULE=03:30`
 
 ## Operational Notes
 

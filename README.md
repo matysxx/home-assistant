@@ -61,7 +61,7 @@ This repository provides a generic, anonymized Home Assistant stack template.
 - `./dev-ops/cleanup` removes backup directories older than
   `BACKUP_RETENTION_DAYS`
 - `./dev-ops/install-systemd-user-backup` installs a `systemd --user` timer
-  using `BACKUP_ON_CALENDAR`
+  using `BACKUP_SCHEDULE`
 
 ## Current Status
 

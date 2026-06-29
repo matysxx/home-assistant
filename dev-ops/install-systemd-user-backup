@@ -16,7 +16,14 @@ set +a
 unit_prefix="$(basename "$ROOT_DIR")-backup"
 service_path="$HOME/.config/systemd/user/${unit_prefix}.service"
 timer_path="$HOME/.config/systemd/user/${unit_prefix}.timer"
-on_calendar="${BACKUP_ON_CALENDAR:-*-*-* 03:30:00}"
+backup_schedule="${BACKUP_SCHEDULE:-03:30}"
+
+if [[ ! "$backup_schedule" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]]; then
+  echo "Invalid BACKUP_SCHEDULE value: $backup_schedule" >&2
+  exit 1
+fi
+
+on_calendar="*-*-* ${backup_schedule}:00"
 
 mkdir -p "$HOME/.config/systemd/user"
 
