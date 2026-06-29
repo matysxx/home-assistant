@@ -29,4 +29,6 @@ Use this hierarchy:
 
 - repository scaffold created from `ai-guidelines-mat`
 - stack structure aligned to the `Kontenery` workspace conventions
-- migration analysis and rollout plan pending
+- migration inventory and rollout plan completed
+- first-party runtime cutover completed
+- backup retention model implemented with a 30-day host-side policy

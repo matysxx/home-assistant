@@ -29,7 +29,10 @@ compose.override.example.yaml
 .env.dist
 src/.env.dist
 dev-ops/
+  backup
+  cleanup
   compose
+  install-systemd-user-backup
   setup
   start
   update
@@ -54,3 +57,5 @@ Common entries:
 - stack scripts must remain local to the checked-out template repository
 - persistent data should be bind-mounted to `dev-ops/storage/*`
 - public repository content must remain anonymized
+- recurring backup scheduling is implemented through `systemd --user`, not a
+  dedicated in-container cron service

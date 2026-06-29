@@ -3,6 +3,17 @@
 This document describes a phased migration from an externally managed Home
 Assistant container to a repository-managed stack built from this template.
 
+## Migration Status
+
+Current repository state:
+
+- source inventory completed
+- parallel bootstrap completed
+- private runtime data migrated outside Git
+- production cutover completed
+- old runtime retained only as quarantined fallback data
+- host-side backup and 30-day retention added after cutover
+
 ## Non-Negotiable Rules
 
 - Do not disconnect the current Home Assistant before the new stack is fully
@@ -113,6 +124,20 @@ Retire the current external container only after stabilization:
 - keep rollback window
 - stop old runtime after agreed observation period
 - update final documentation and rollback notes
+
+### Phase 8 — Backup And Retention
+
+Protect the first-party runtime after cutover:
+
+- add repository-managed backup scripts
+- keep backup retention explicit in root `.env`
+- install `systemd --user` scheduling on the server
+
+Success condition:
+
+- one manual backup is verified
+- recurring backups are scheduled
+- cleanup policy is active
 
 ## Repository vs Private Data
 

@@ -31,8 +31,8 @@ The repository itself is the primary source of truth for operational behavior.
 ## Collaboration Expectations
 
 - Prefer repository-first changes: local repo, GitHub, then server rollout.
-- Use `staging` as the active integration branch for server work unless the user
-  explicitly directs otherwise.
+- Use `main` as the active rollout branch unless the user explicitly introduces
+  another branch for integration work.
 - Use exact SSH commands and wait for user approval before executing remote
   operations on the Debian host.
 - Treat server-side direct edits as exceptions, not the default workflow.
@@ -40,6 +40,7 @@ The repository itself is the primary source of truth for operational behavior.
 ## Branch and Commit Conventions
 
 - Stable baseline: `main`
-- Active integration branch: `staging`
-- Operational work may be rolled out from `staging`
+- Active rollout branch: `main`
+- If a temporary integration branch is introduced later, document it here
+  before using it for rollout
 - Commit format: Conventional Commits

@@ -12,7 +12,7 @@ This repository provides a generic, anonymized Home Assistant stack template.
 
 ## Naming
 
-- local repository directory in this workspace: generic working copy
+- local repository directory in this workspace: operator-specific working copy
 - GitHub repository: `matysxx/home-assistant`
 - server runtime directory: instance-specific, private, outside Git
 - target container name: instance-specific, private, via `.env`
@@ -32,6 +32,7 @@ This repository provides a generic, anonymized Home Assistant stack template.
 - `docs/parallel-start-plan.md` — first parallel bootstrap on the server
 - `docs/private-runtime-migration-checklist.md` — private runtime copy checklist
 - `docs/cutover-and-rollback.md` — address switch and rollback procedure
+- `docs/backup-and-retention.md` — backup model, retention, and timer setup
 
 ## Runtime Model
 
@@ -43,6 +44,18 @@ This repository provides a generic, anonymized Home Assistant stack template.
   after the target instance is validated
 - communication `reverse proxy -> Home Assistant` remains encrypted, so backend
   HTTPS stays enabled inside Home Assistant
+- rootless Podman and `systemd --user` are the target runtime and autostart
+  model
+
+## Delivery Flow
+
+- prepare and validate changes locally
+- keep public files sanitized
+- commit intentionally and push to GitHub
+- pull the same revision on the private server runtime path
+- run stack-local `dev-ops/` rollout commands on the server
+- avoid server-only drift unless GitHub rollout is blocked and explicitly
+  approved
 
 ## Backup Model
 
@@ -62,12 +75,18 @@ This repository provides a generic, anonymized Home Assistant stack template.
   `BACKUP_RETENTION_DAYS`
 - `./dev-ops/install-systemd-user-backup` installs a `systemd --user` timer
   using `BACKUP_SCHEDULE`
+- default retention is `30` days
+- default daily schedule is `03:30`
 
 ## Current Status
 
-This repository is currently a scaffold for the migration effort. Runtime
-details, data migration procedures, and the final rollout model are prepared in
-subsequent steps.
+- migration from the externally managed Home Assistant runtime is complete
+- the repository now represents the active first-party stack template and
+  rollout path
+- documentation covers migration, cutover, rollback, backup, and repository
+  hygiene
+- private runtime state remains outside Git and is rolled out from the same
+  public template repository
 
 ## Migration Constraints
 
@@ -76,3 +95,14 @@ subsequent steps.
 - address cutover happens only after the new instance is working correctly
 - no private Home Assistant data may be published to GitHub
 - repository content must remain anonymized by default
+
+## Operational Commands
+
+- `./dev-ops/setup`
+- `./dev-ops/start`
+- `./dev-ops/update`
+- `./dev-ops/shutdown`
+- `./dev-ops/reset-runtime`
+- `./dev-ops/backup`
+- `./dev-ops/cleanup`
+- `./dev-ops/install-systemd-user-backup`

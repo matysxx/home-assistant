@@ -50,3 +50,6 @@ The old `ha_vitro` should be retired only after:
 - the new stack is stable for the agreed observation period,
 - rollback is no longer needed,
 - final documentation is updated.
+
+If the old runtime is kept temporarily for safety, move its directory into a
+clearly named quarantine path instead of deleting it immediately.

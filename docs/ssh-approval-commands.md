@@ -39,6 +39,22 @@ Purpose:
 
 - switch reverse proxy backend target after explicit approval
 
+### 6. Post-Cutover Hygiene
+
+Purpose:
+
+- verify `systemd --user` units
+- quarantine old runtime paths instead of deleting them
+- remove obsolete runtime references after approval
+
+### 7. Backup Rollout
+
+Purpose:
+
+- pull repository updates on the server
+- install or refresh the `systemd --user` backup timer
+- run a first manual backup verification
+
 ## Rule
 
 None of these commands should be executed until they are shown exactly and the
