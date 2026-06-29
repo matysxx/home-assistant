@@ -44,6 +44,25 @@ This repository provides a generic, anonymized Home Assistant stack template.
 - communication `reverse proxy -> Home Assistant` remains encrypted, so backend
   HTTPS stays enabled inside Home Assistant
 
+## Backup Model
+
+- stack-level backup is host-side, not in a dedicated cron container
+- `./dev-ops/backup` creates `dev-ops/storage/backup/full/YYYYMMDD-HHMMSS/`
+- each backup contains:
+  - `homeassistant-config.tar.gz` with `/config`
+  - `.env`
+  - `src.env` when `src/.env` exists
+  - `metadata.txt`
+- backup excludes transient runtime files:
+  - `home-assistant.log*`
+  - `.ha_run.lock`
+- TLS certificates mounted from the separate reverse-proxy certificate source
+  are not archived by this stack
+- `./dev-ops/cleanup` removes backup directories older than
+  `BACKUP_RETENTION_DAYS`
+- `./dev-ops/install-systemd-user-backup` installs a `systemd --user` timer
+  using `BACKUP_ON_CALENDAR`
+
 ## Current Status
 
 This repository is currently a scaffold for the migration effort. Runtime

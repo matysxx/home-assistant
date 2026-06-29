@@ -6,4 +6,5 @@ cd "$ROOT_DIR"
 
 mkdir -p dev-ops/storage/homeassistant/config
 mkdir -p dev-ops/storage/certs
+mkdir -p dev-ops/storage/backup/full
 echo "Storage directories prepared."

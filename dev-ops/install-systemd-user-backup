@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+if [[ ! -f "./.env" ]]; then
+  echo "Missing ./.env. Create it first from ./.env.dist" >&2
+  exit 1
+fi
+
+set -a
+. ./.env
+set +a
+
+unit_prefix="$(basename "$ROOT_DIR")-backup"
+service_path="$HOME/.config/systemd/user/${unit_prefix}.service"
+timer_path="$HOME/.config/systemd/user/${unit_prefix}.timer"
+on_calendar="${BACKUP_ON_CALENDAR:-*-*-* 03:30:00}"
+
+mkdir -p "$HOME/.config/systemd/user"
+
+cat > "$service_path" <<EOF
+[Unit]
+Description=Home Assistant backup for $(basename "$ROOT_DIR")
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=$ROOT_DIR
+ExecStart=$ROOT_DIR/dev-ops/backup
+ExecStartPost=$ROOT_DIR/dev-ops/cleanup
+EOF
+
+cat > "$timer_path" <<EOF
+[Unit]
+Description=Schedule Home Assistant backup for $(basename "$ROOT_DIR")
+
+[Timer]
+OnCalendar=$on_calendar
+Persistent=true
+Unit=${unit_prefix}.service
+
+[Install]
+WantedBy=timers.target
+EOF
+
+systemctl --user daemon-reload
+systemctl --user enable --now "${unit_prefix}.timer"
+
+echo "Installed ${unit_prefix}.service and ${unit_prefix}.timer"
+systemctl --user list-timers "${unit_prefix}.timer" --no-pager

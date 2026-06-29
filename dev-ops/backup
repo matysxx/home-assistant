@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+if [[ ! -f "./.env" ]]; then
+  echo "Missing ./.env. Create it first from ./.env.dist" >&2
+  exit 1
+fi
+
+set -a
+. ./.env
+set +a
+
+timestamp="$(date +%Y%m%d-%H%M%S)"
+backup_dir="$ROOT_DIR/dev-ops/storage/backup/full/$timestamp"
+config_dir="$ROOT_DIR/dev-ops/storage/homeassistant/config"
+
+mkdir -p "$backup_dir"
+
+if [[ ! -d "$config_dir" ]]; then
+  echo "Missing Home Assistant config directory: $config_dir" >&2
+  exit 1
+fi
+
+tar \
+  --exclude='config/home-assistant.log*' \
+  --exclude='config/.ha_run.lock' \
+  -C "$ROOT_DIR/dev-ops/storage/homeassistant" \
+  -czf "$backup_dir/homeassistant-config.tar.gz" \
+  config
+
+cp ./.env "$backup_dir/.env"
+
+if [[ -f "./src/.env" ]]; then
+  cp ./src/.env "$backup_dir/src.env"
+fi
+
+cat > "$backup_dir/metadata.txt" <<EOF
+created_at=$(date -Iseconds)
+project_root=$ROOT_DIR
+container_name=${HA_CONTAINER_NAME:-homeassistant-app}
+compose_project_name=${COMPOSE_PROJECT_NAME:-ha-stack}
+config_dir=$config_dir
+retention_days=${BACKUP_RETENTION_DAYS:-30}
+notes=TLS certificates are mounted from a separate host-managed source and are not archived here.
+EOF
+
+echo "Backup created: $backup_dir"
