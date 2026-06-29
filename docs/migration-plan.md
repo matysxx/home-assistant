@@ -1,7 +1,7 @@
 # Migration Plan
 
-This document describes the phased migration from the current externally
-managed Home Assistant container to the repository-managed `vitrobud-ha` stack.
+This document describes a phased migration from an externally managed Home
+Assistant container to a repository-managed stack built from this template.
 
 ## Non-Negotiable Rules
 
@@ -56,16 +56,16 @@ Prepare the repository so that it can safely exist in public:
 
 ### Phase 3 — Parallel Runtime
 
-Deploy `vitrobud-ha` to the server without touching the current Home Assistant:
+Deploy a new Home Assistant instance from this template without touching the current Home Assistant:
 
-- separate application path under `/home/Kontenery/homea-vitro`
+- separate application path chosen per instance
 - separate technical port or technical reverse-proxy route
 - backend HTTPS preserved between reverse proxy and Home Assistant
 - no production hostname cutover yet
 
 Success condition:
 
-- new stack boots independently and remains isolated from production traffic
+- new instance boots independently and remains isolated from production traffic
 
 ### Phase 4 — Private Data Migration
 
@@ -77,7 +77,7 @@ Move runtime data outside Git:
 
 Success condition:
 
-- new stack starts with migrated private runtime data
+- new instance starts with migrated private runtime data
 
 ### Phase 5 — Validation
 

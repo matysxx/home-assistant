@@ -1,7 +1,7 @@
 # Technical Specification
 
-This document describes the concrete stack and repository layout for
-`vitrobud-ha`.
+This document describes the concrete stack and repository layout for the
+generic Home Assistant stack template.
 
 ## Stack
 
@@ -51,6 +51,6 @@ Common entries:
 
 - image selection/version variables belong only to root `.env`
 - `src/.env` is for runtime secrets and container environment values
-- stack scripts must remain local to `vitrobud-ha`
+- stack scripts must remain local to the checked-out template repository
 - persistent data should be bind-mounted to `dev-ops/storage/*`
 - public repository content must remain anonymized

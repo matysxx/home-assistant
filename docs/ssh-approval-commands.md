@@ -9,7 +9,7 @@ approval before remote execution.
 
 Purpose:
 
-- prepare `/home/Kontenery/homea-vitro`
+- prepare the chosen private instance path
 - clone or update the repository on the server
 
 ### 2. Private Runtime Copy

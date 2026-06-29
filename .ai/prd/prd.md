@@ -1,13 +1,13 @@
-# PRD — vitrobud-ha
+# PRD — Home Assistant Stack Template
 
-This file is the lightweight product-level context for the Home Assistant stack.
+This file is the lightweight product-level context for the generic Home Assistant stack template.
 
 ## Purpose
 
-- keep `vitrobud-ha` predictable as an operational container stack
+- keep this template predictable as an operational container stack
 - preserve repository-driven rollout: local -> GitHub -> server
 - keep security-sensitive runtime data outside Git
-- migrate away from the currently foreign-managed Home Assistant container
+- keep the template suitable for migrating externally managed Home Assistant runtimes into first-party stacks
 
 ## Scope
 

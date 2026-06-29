@@ -1,7 +1,6 @@
-# vitrobud-ha
+# Home Assistant Stack
 
-`vitrobud-ha` is the repository-managed Home Assistant stack for the
-`Kontenery` workspace.
+This repository provides a generic, anonymized Home Assistant stack template.
 
 ## Goals
 
@@ -9,14 +8,14 @@
   first-party stack
 - preserve the workflow `local -> GitHub -> server`
 - keep the public repository anonymized and free of secrets
-- align repository structure with the existing Vitrobud container projects
+- keep the template reusable across multiple Home Assistant instances
 
 ## Naming
 
-- local repository directory in this workspace: `vitrobud-ha`
+- local repository directory in this workspace: generic working copy
 - GitHub repository: `matysxx/home-assistant`
-- server runtime directory: `homea-vitro`
-- target container name: `vitrobud-ha`
+- server runtime directory: instance-specific, private, outside Git
+- target container name: instance-specific, private, via `.env`
 
 ## Layout
 
@@ -41,7 +40,7 @@
 - persistent configuration is mounted at `/config`
 - certificates are expected as a read-only mount at `/certs`
 - production reverse proxy remains outside this repository and is switched only
-  after the new stack is validated
+  after the target instance is validated
 - communication `reverse proxy -> Home Assistant` remains encrypted, so backend
   HTTPS stays enabled inside Home Assistant
 
@@ -54,7 +53,7 @@ subsequent steps.
 ## Migration Constraints
 
 - the current external Home Assistant container stays online until the new
-  stack is fully verified
-- address cutover happens only after the new stack is working correctly
+  instance is fully verified
+- address cutover happens only after the new instance is working correctly
 - no private Home Assistant data may be published to GitHub
 - repository content must remain anonymized by default

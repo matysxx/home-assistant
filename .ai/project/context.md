@@ -1,13 +1,12 @@
 # Project Context
 
-This document defines the working context for `vitrobud-ha`.
+This document defines the working context for the generic Home Assistant stack template.
 
 ## Business Overview
 
-`vitrobud-ha` packages a portable Home Assistant deployment used as one of the
-service stacks in the broader `Kontenery` workspace. The repository is focused
-on predictable operations, sanitized public Git history, and safe server rollout
-for the Vitrobud environment.
+This repository packages a portable Home Assistant deployment template. The
+repository is focused on predictable operations, sanitized public Git history,
+and safe server rollout patterns for reusable Home Assistant instances.
 
 Core themes:
 - migration from an externally maintained container to a first-party stack,
@@ -16,7 +15,7 @@ Core themes:
 
 ## Project Identifiers
 
-- **Project key:** `VHA`
+- **Project key:** `HASTACK`
 - **Main branch:** `main`
 - **Repository:** GitHub — `matysxx/home-assistant`
 

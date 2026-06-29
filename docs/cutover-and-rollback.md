@@ -6,7 +6,7 @@ This runbook defines the final address switch and the immediate rollback path.
 
 Do not cut over until all are true:
 
-- the new `vitrobud-ha` has been running in parallel,
+- the new instance has been running in parallel,
 - reverse proxy reaches the new backend over HTTPS,
 - Home Assistant startup is clean enough for production use,
 - core entities and integrations work,

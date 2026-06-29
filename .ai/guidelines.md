@@ -1,4 +1,4 @@
-# vitrobud-ha — AI Guidelines
+# Home Assistant Stack — AI Guidelines
 
 Read these files first before making decisions:
 
@@ -8,7 +8,7 @@ Read these files first before making decisions:
 
 ## Project Type
 
-`vitrobud-ha` is a repository for a Home Assistant container stack.
+This repository is a generic template for a Home Assistant container stack.
 
 It is not a generic application repository. The primary deliverable is an
 operational container stack with:
