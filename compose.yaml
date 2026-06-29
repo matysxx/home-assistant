@@ -1,0 +1,11 @@
+services:
+  homeassistant:
+    image: ${HA_IMAGE}
+    container_name: vitrobud-ha
+    restart: unless-stopped
+    network_mode: ${HA_NETWORK_MODE}
+    volumes:
+      - ${HA_CONFIG_DIR}:/config:Z
+      - ${HA_CERTS_DIR}:/certs:ro,Z
+    env_file:
+      - ./src/.env

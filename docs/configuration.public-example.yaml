@@ -1,0 +1,18 @@
+homeassistant:
+  name: Example Home Assistant
+  internal_url: https://ha-internal.example.invalid
+  external_url: https://ha.example.invalid
+
+http:
+  ssl_certificate: /certs/example.crt
+  ssl_key: /certs/example.key
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1
+    - ::1
+    - 10.0.0.10
+
+# Notes:
+# - keep backend HTTPS enabled when reverse proxy connects to Home Assistant
+# - replace example hostnames and proxy IPs only in private runtime files
+# - do not commit real certificate names, private IPs, or production URLs
