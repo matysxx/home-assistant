@@ -33,6 +33,7 @@ This repository provides a generic, anonymized Home Assistant stack template.
 - `docs/private-runtime-migration-checklist.md` — private runtime copy checklist
 - `docs/cutover-and-rollback.md` — address switch and rollback procedure
 - `docs/backup-and-retention.md` — backup model, retention, and timer setup
+- `docs/update.md` — safe upstream image update and rollback procedure
 
 ## Runtime Model
 
