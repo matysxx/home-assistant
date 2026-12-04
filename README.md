@@ -34,6 +34,7 @@ This repository provides a generic, anonymized Home Assistant stack template.
 - `docs/cutover-and-rollback.md` — address switch and rollback procedure
 - `docs/backup-and-retention.md` — backup model, retention, and timer setup
 - `docs/update.md` — safe upstream image update and rollback procedure
+- `docs/quickstart.md` — initial setup and optional 10-day history
 
 ## Runtime Model
 

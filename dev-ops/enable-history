@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    echo "Usage: bash dev-ops/enable-history CONTAINER" >&2
+    exit 2
+fi
+
+podman exec -i -- "$1" python3 - <<'PY'
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+
+import yaml
+
+config = Path("/config/configuration.yaml")
+if config.is_symlink() or not config.is_file():
+    sys.exit("Expected a regular /config/configuration.yaml; nothing changed.")
+
+original = config.read_bytes()
+document = yaml.compose(original, Loader=yaml.BaseLoader)
+if not isinstance(document, yaml.MappingNode):
+    sys.exit("Expected a top-level YAML mapping; nothing changed.")
+
+managed = {"default_config", "recorder", "history"}
+if any(
+    isinstance(key, yaml.ScalarNode) and re.split(r"\s+", key.value, maxsplit=1)[0] in managed
+    for key, _value in document.value
+):
+    sys.exit("History-related configuration already exists; review it manually. Nothing changed.")
+
+mode = stat.S_IMODE(config.stat().st_mode)
+
+
+def replace_config(data):
+    with tempfile.NamedTemporaryFile(dir=config.parent, prefix=".configuration.", delete=False) as pending:
+        candidate = Path(pending.name)
+        try:
+            pending.write(data)
+            pending.flush()
+            candidate.chmod(mode)
+            candidate.replace(config)
+        finally:
+            candidate.unlink(missing_ok=True)
+
+
+with tempfile.NamedTemporaryFile(dir=config.parent, prefix=".configuration.before-history.", delete=False) as backup:
+    backup.write(original)
+
+print(f"Private configuration backup: {backup.name}", flush=True)
+replace_config(original + b"\n\nrecorder:\n  purge_keep_days: 10\n\nhistory:\n")
+try:
+    subprocess.run(
+        [sys.executable, "-m", "homeassistant", "--script", "check_config", "--config", str(config.parent)],
+        check=True,
+        timeout=120,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+except (subprocess.SubprocessError, OSError):
+    replace_config(original)
+    sys.exit("Home Assistant configuration validation did not pass; restored the original configuration.")
+
+print("History configuration validated. Restart the Home Assistant container to apply it.")
+PY
